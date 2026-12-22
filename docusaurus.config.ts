@@ -55,6 +55,18 @@ const config: Config = {
         ],
       },
     ],
+    // rspack 默认把 .json 按 JSON 模块解析，codeblock 下用 raw-loader 时需按 JS 模块处理
+    function codeblockRawJsonPlugin() {
+      return {
+        name: 'codeblock-raw-json',
+        configureWebpack(config) {
+          config.module?.rules?.push({
+            test: /[/\\]codeblock[/\\].*\.json$/,
+            type: 'javascript/auto',
+          });
+        },
+      };
+    },
   ],
 
   presets: [
