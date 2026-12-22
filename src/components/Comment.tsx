@@ -18,7 +18,7 @@ export default function Comment(): JSX.Element {
   const themeConfig = useThemeConfig()
 
   // merge default config
-  const giscus = { ...defaultConfig, ...(themeConfig as { giscus?: Partial<GiscusProps> }).giscus } as GiscusProps
+  const giscus = { ...defaultConfig, ...themeConfig.giscus }
 
   if (!giscus.repo || !giscus.repoId || !giscus.categoryId) {
     throw new Error(

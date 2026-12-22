@@ -1,6 +1,5 @@
 import React from 'react';
 import CodeBlock from '@theme/CodeBlock';
-import type { Props as CodeBlockProps } from '@theme/CodeBlock';
 import { useLocation } from '@docusaurus/router';
 import * as path from 'path-browserify';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
@@ -10,12 +9,7 @@ let extToLang = new Map([
   ["yml", "yaml"]
 ]);
 
-type FileBlockProps = Omit<CodeBlockProps, 'children'> & {
-  file: string;
-  showFileName?: boolean;
-};
-
-export default function FileBlock({ file, showFileName, ...prop }: FileBlockProps) {
+export default function FileBlock({ file, showFileName, ...prop }: { file: string, showFileName?: boolean }) {
   // get url path without "/" prefix and suffix
   var urlPath = useLocation().pathname.replace(/^\/|\/$/g, '');
 
@@ -25,8 +19,16 @@ export default function FileBlock({ file, showFileName, ...prop }: FileBlockProp
     urlPath = urlPath.replace(/^[^\/]*\/?/g, '')
   }
 
-  // load file raw content according to file path param
-  var content = require('!!raw-loader!@site/codeblock/' + file)?.default
+  // find file content according to topPath and file path param
+  var filepath = ""
+  if (file.startsWith("@site/")) {
+    filepath = file.replace(/^@site\//g, '')
+  } else {
+    filepath = "codeblock/" + file
+  }
+
+  // load file raw content according to filepath
+  var content = require('!!raw-loader!@site/' + filepath)?.default
   content = content.replace(/\t/g, "  "); // replace tab to 2 spaces
 
   // infer language of code block based on filename extension if language is not set
@@ -51,3 +53,4 @@ export default function FileBlock({ file, showFileName, ...prop }: FileBlockProp
     </CodeBlock>
   );
 }
+

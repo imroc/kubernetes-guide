@@ -12,6 +12,11 @@ const config: Config = {
   // Future flags, see https://docusaurus.io/docs/api/docusaurus-config#future
   future: {
     v4: true, // Improve compatibility with the upcoming Docusaurus v4
+    // Faster 的 rspack 与 FileBlock 的动态 raw-loader require 冲突，回退 webpack
+    faster: {
+      rspackBundler: false,
+      rspackPersistentCache: false,
+    },
   },
   url: 'https://imroc.cc', // 在线电子书的 url
   baseUrl: '/kubernetes/', // 在线电子书所在 url 的路径，如果没有子路径，可改为 "/"
@@ -55,18 +60,6 @@ const config: Config = {
         ],
       },
     ],
-    // rspack 默认把 .json 按 JSON 模块解析，codeblock 下用 raw-loader 时需按 JS 模块处理
-    function codeblockRawJsonPlugin() {
-      return {
-        name: 'codeblock-raw-json',
-        configureWebpack(config) {
-          config.module?.rules?.push({
-            test: /[/\\]codeblock[/\\].*\.json$/,
-            type: 'javascript/auto',
-          });
-        },
-      };
-    },
   ],
 
   presets: [
