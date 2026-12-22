@@ -1,4 +1,5 @@
 import React from 'react'
+import type { ThemeConfig } from '@docusaurus/types'
 import { useThemeConfig, useColorMode } from '@docusaurus/theme-common'
 import Giscus, { GiscusProps } from '@giscus/react'
 import { useLocation } from '@docusaurus/router';
@@ -15,10 +16,10 @@ const defaultConfig: Partial<GiscusProps> = {
 }
 
 export default function Comment(): JSX.Element {
-  const themeConfig = useThemeConfig()
+  const themeConfig = useThemeConfig() as ThemeConfig & { giscus?: Partial<GiscusProps> }
 
   // merge default config
-  const giscus = { ...defaultConfig, ...themeConfig.giscus }
+  const giscus = { ...defaultConfig, ...themeConfig.giscus } as GiscusProps
 
   if (!giscus.repo || !giscus.repoId || !giscus.categoryId) {
     throw new Error(

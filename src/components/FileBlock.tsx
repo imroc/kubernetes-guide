@@ -1,5 +1,6 @@
 import React from 'react';
 import CodeBlock from '@theme/CodeBlock';
+import type { Props as CodeBlockProps } from '@theme/CodeBlock';
 import { useLocation } from '@docusaurus/router';
 import * as path from 'path-browserify';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
@@ -9,7 +10,12 @@ let extToLang = new Map([
   ["yml", "yaml"]
 ]);
 
-export default function FileBlock({ file, showFileName, ...prop }: { file: string, showFileName?: boolean }) {
+type FileBlockProps = Omit<CodeBlockProps, 'children'> & {
+  file: string;
+  showFileName?: boolean;
+};
+
+export default function FileBlock({ file, showFileName, ...prop }: FileBlockProps) {
   // get url path without "/" prefix and suffix
   var urlPath = useLocation().pathname.replace(/^\/|\/$/g, '');
 
@@ -53,4 +59,3 @@ export default function FileBlock({ file, showFileName, ...prop }: { file: strin
     </CodeBlock>
   );
 }
-
